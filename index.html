@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMZA.STORE — Coming Soon</title>
+<meta name="description" content="HMZA.STORE is being packed. Something different is coming soon from Karachi.">
+<meta property="og:title" content="HMZA.STORE — Coming Soon">
+<meta property="og:description" content="Something is being packed. HMZA.STORE opens soon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hmza.store/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23141414'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial Black' font-weight='900' fill='%23ff5c00' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f2ead8; --ink:#141414; --orange:#ff5c00; --green:#0b6e4f; --line:#141414;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Courier New",ui-monospace,monospace;
+    background:var(--paper); color:var(--ink);
+    overflow-x:hidden; cursor:crosshair;
+    background-image:radial-gradient(rgba(20,20,20,.14) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  ::selection{background:var(--orange);color:#fff}
+
+  /* top strip */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:14px 20px;border-bottom:3px solid var(--line);
+    font-size:12px;font-weight:bold;letter-spacing:.18em;text-transform:uppercase;
+    background:var(--paper);position:relative;z-index:5;flex-wrap:wrap;
+  }
+  .topbar .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:7px;animation:blink 1.4s steps(2) infinite;vertical-align:middle}
+  @keyframes blink{50%{opacity:.15}}
+
+  main{position:relative;min-height:calc(100dvh - 49px);display:flex;flex-direction:column}
+
+  /* vertical side text */
+  .side{
+    position:absolute;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
+    font-size:11px;letter-spacing:.5em;text-transform:uppercase;opacity:.55;z-index:2;white-space:nowrap;
+  }
+  .side.left{left:14px}.side.right{right:14px;transform:translateY(-50%)}
+  @media(max-width:640px){.side{display:none}}
+
+  .hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:38px 18px 10px;position:relative;z-index:3}
+  .kicker{
+    border:2px solid var(--ink);padding:6px 14px;font-size:11px;font-weight:bold;letter-spacing:.35em;text-transform:uppercase;
+    background:#fff;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.5deg);margin-bottom:26px;
+  }
+  h1{
+    font-family:"Arial Black",Arial,Helvetica,sans-serif;font-weight:900;text-transform:uppercase;
+    line-height:.86;letter-spacing:-.02em;font-size:clamp(64px,17vw,210px);
+  }
+  h1 .soon{display:block;color:transparent;-webkit-text-stroke:3px var(--ink);position:relative}
+  h1 .soon::after{
+    content:"SOON";position:absolute;inset:0;color:var(--orange);-webkit-text-stroke:0;
+    clip-path:inset(58% 0 0 0);transform:translate(6px,4px);z-index:-1;opacity:.9;
+  }
+  .brand{
+    margin-top:22px;font-family:"Arial Black",Arial,sans-serif;font-size:clamp(20px,4.5vw,38px);letter-spacing:.06em;
+  }
+  .brand em{font-style:normal;background:var(--ink);color:var(--paper);padding:2px 12px;display:inline-block;transform:rotate(-1deg)}
+  .brand .store{color:var(--orange)}
+  .sub{margin-top:16px;font-size:clamp(13px,2.4vw,16px);letter-spacing:.08em;max-width:520px;line-height:1.7}
+  .sub b{background:#ffe08a;padding:0 6px}
+
+  /* parcel label */
+  .label{
+    margin:34px auto 8px;width:min(560px,92vw);background:#fff;border:3px solid var(--ink);
+    box-shadow:8px 8px 0 var(--ink);text-align:left;position:relative;transform:rotate(.6deg);
+  }
+  .label::before,.label::after{
+    content:"";position:absolute;top:0;bottom:0;width:14px;
+    background-image:radial-gradient(circle at 7px 10px, var(--paper) 4px, transparent 4.5px);
+    background-size:14px 24px;background-repeat:repeat-y;
+  }
+  .label::before{left:-3px;border-right:2px dashed rgba(20,20,20,.35)}
+  .label::after{right:-3px;border-left:2px dashed rgba(20,20,20,.35)}
+  .label-head{
+    display:flex;justify-content:space-between;align-items:center;padding:10px 26px;
+    border-bottom:2px dashed rgba(20,20,20,.4);font-size:11px;font-weight:bold;letter-spacing:.25em;text-transform:uppercase;
+  }
+  .label-head .fragile{color:var(--orange);border:2px solid var(--orange);padding:2px 8px;transform:rotate(-3deg)}
+  .rows{padding:8px 26px 4px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dotted rgba(20,20,20,.35);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .row:last-child{border-bottom:none}
+  .row span:first-child{opacity:.55}
+  .row b{text-align:right}
+  .row .status{color:var(--green)}
+  .barcode{padding:12px 26px 16px;display:flex;align-items:flex-end;gap:18px}
+  .bars{
+    flex:1;height:46px;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 16px,var(--ink) 16px 20px,transparent 20px 23px);
+  }
+  .barcode small{font-size:11px;letter-spacing:.3em;white-space:nowrap}
+
+  .hint{margin-top:26px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(4px)}}
+
+  /* rotating badge */
+  .badge{
+    position:absolute;width:118px;height:118px;right:6vw;top:24px;z-index:4;pointer-events:none;
+    animation:spin 14s linear infinite;
+  }
+  .badge text{font-family:"Courier New",monospace;font-size:11.5px;font-weight:bold;letter-spacing:3.5px;fill:var(--ink);text-transform:uppercase}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(max-width:760px){.badge{width:84px;height:84px;right:14px;top:8px}}
+
+  /* stamp */
+  .stamp{
+    position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4);
+    border:4px double var(--orange);color:var(--orange);padding:8px 18px;border-radius:6px;
+    font-family:"Arial Black",Arial,sans-serif;font-size:20px;letter-spacing:.14em;text-transform:uppercase;
+    opacity:0;mix-blend-mode:multiply;white-space:nowrap;
+  }
+  .stamp.on{animation:stampIn .28s cubic-bezier(.2,2.2,.4,1) forwards}
+  @keyframes stampIn{
+    0%{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4)}
+    60%{opacity:.95}
+    100%{opacity:.88;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}
+  }
+  .stamp.fixed{position:absolute}
+
+  /* marquee */
+  .marquee{
+    border-top:3px solid var(--line);background:var(--ink);color:var(--paper);
+    overflow:hidden;white-space:nowrap;padding:13px 0;position:relative;z-index:5;
+  }
+  .marquee .track{display:inline-block;animation:scroll 22s linear infinite;font-family:"Arial Black",Arial,sans-serif;font-size:18px;letter-spacing:.12em;text-transform:uppercase}
+  .marquee .track i{font-style:normal;color:var(--orange);margin:0 18px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  footer{
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:12px 20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;
+  }
+  @media(prefers-reduced-motion:reduce){
+    .marquee .track,.badge,.hint,.topbar .dot{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span>HMZA.STORE</span>
+  <span><span class="dot"></span>Shipment in preparation</span>
+  <span>Karachi, PK — EST. 2026</span>
+</header>
+
+<main id="stage">
+  <div class="side left">Handle with curiosity — this side up ↑</div>
+  <div class="side right">No. 001 — First drop loading</div>
+
+  <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+    <text><textPath href="#circ">COMING SOON • HMZA.STORE • COMING SOON •</textPath></text>
+    <text x="60" y="70" text-anchor="middle" style="font-size:26px;letter-spacing:0;fill:var(--orange)">★</text>
+  </svg>
+
+  <section class="hero">
+    <div class="kicker">✦ Something is being packed ✦</div>
+    <h1>Coming<span class="soon">Soon</span></h1>
+    <div class="brand"><em>HMZA</em><span class="store">.STORE</span></div>
+    <p class="sub">The shelves are empty, the boxes are taped, and the label is printed. <b>We open when it's ready — not before.</b></p>
+
+    <div class="label" aria-label="Parcel label">
+      <div class="label-head"><span>Waybill — HMZA-001</span><span class="fragile">Fragile: hype</span></div>
+      <div class="rows">
+        <div class="row"><span>From</span><b>HMZA, Karachi</b></div>
+        <div class="row"><span>To</span><b>You, wherever you are</b></div>
+        <div class="row"><span>Contents</span><b>??? — sealed</b></div>
+        <div class="row"><span>Status</span><b class="status" id="status">Packing…</b></div>
+      </div>
+      <div class="barcode"><div class="bars"></div><small>HMZA·STORE</small></div>
+    </div>
+
+    <p class="hint">↓ Tap anywhere to stamp it ↓</p>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+  <footer>
+    <span>© 2026 HMZA.STORE</span>
+    <span>Packed in Karachi</span>
+    <span>Opening soon</span>
+  </footer>
+</main>
+
+<script>
+  // marquee content (duplicated for a seamless loop)
+  var phrase = 'Coming soon <i>★</i> HMZA.STORE <i>★</i> Something different <i>★</i> ';
+  document.getElementById('track').innerHTML = phrase.repeat(6);
+
+  // rotating packing status
+  var states = ['Packing…','Taping the box…','Printing label…','Almost ready…'];
+  var si = 0, statusEl = document.getElementById('status');
+  setInterval(function(){ si = (si + 1) % states.length; statusEl.textContent = states[si]; }, 2200);
+
+  // click / tap to stamp
+  var words = ['Coming Soon','Sealed','HMZA Approved','First Drop','Soon ★'];
+  var wi = 0;
+  document.addEventListener('pointerdown', function(e){
+    var s = document.createElement('div');
+    s.className = 'stamp';
+    s.textContent = words[wi++ % words.length];
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.style.transform += ' rotate(' + (Math.random() * 16 - 8) + 'deg)';
+    document.body.appendChild(s);
+    requestAnimationFrame(function(){ s.classList.add('on'); });
+    setTimeout(function(){
+      s.style.transition = 'opacity 1.2s'; s.style.opacity = '0';
+      setTimeout(function(){ s.remove(); }, 1300);
+    }, 2600);
+    // keep the page tidy
+    var stamps = document.querySelectorAll('.stamp');
+    if (stamps.length > 14) stamps[0].remove();
+  });
+</script>
+</body>
+</html>
